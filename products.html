@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Minds Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    .product-card {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 20px;
+      width: 250px;
+      text-align: center;
+      display: inline-block;
+      vertical-align: top;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .product-card img {
+      width: 100px;
+      height: 100px;
+    }
+    .placeOrderBtn {
+      margin-top: 10px;
+      padding: 10px;
+      background: #28a745;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .pay-btn {
+      display: block;
+      width: 220px;
+      margin: 10px auto;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #fff;
+    }
+    .phonepe { background: #5f259f; }
+    .paytm { background: #00baf2; }
+    .gpay { background: #4285f4; }
+  </style>
+</head>
+<body>
+
+  <h1>Mobile Minds Products</h1>
+
+  <!-- Product Card 1 -->
+  <div class="product-card" data-price="1200">
+    <img src="https://via.placeholder.com/100" alt="Earbuds">
+    <h3>Wireless Earbuds</h3>
+    <p>Price: ₹1200</p>
+
+    <button class="placeOrderBtn">Place Order</button>
+
+    <!-- Payment Options (hidden initially) -->
+    <div class="paymentOptions" style="display:none;">
+      <h4>Choose Payment</h4>
+      <a class="phonepeLink" href="#"><button class="pay-btn phonepe">Pay with PhonePe</button></a>
+      <a class="paytmLink" href="#"><button class="pay-btn paytm">Pay with Paytm</button></a>
+      <a class="gpayLink" href="#"><button class="pay-btn gpay">Pay with Google Pay</button></a>
+    </div>
+  </div>
+
+  <!-- Product Card 2 -->
+  <div class="product-card" data-price="2000">
+    <img src="https://via.placeholder.com/100" alt="Charger">
+    <h3>Fast Charger</h3>
+    <p>Price: ₹2000</p>
+
+    <button class="placeOrderBtn">Place Order</button>
+
+    <div class="paymentOptions" style="display:none;">
+      <h4>Choose Payment</h4>
+      <a class="phonepeLink" href="#"><button class="pay-btn phonepe">Pay with PhonePe</button></a>
+      <a class="paytmLink" href="#"><button class="pay-btn paytm">Pay with Paytm</button></a>
+      <a class="gpayLink" href="#"><button class="pay-btn gpay">Pay with Google Pay</button></a>
+    </div>
+  </div>
+
+  <script>
+    // sabhi "Place Order" buttons ko target karo
+    document.querySelectorAll(".placeOrderBtn").forEach(function(button) {
+      button.addEventListener("click", function() {
+        let card = this.closest(".product-card");  // jis product pe click hua
+        let price = card.getAttribute("data-price");  // uska price nikaal lo
+        let upiID = "YOUR_UPI_ID@upi";  // <-- apna asli UPI ID yaha daalo
+        let name = "Mobile Minds Store";
+
+        let upiLink = `upi://pay?pa=${upiID}&pn=${name}&am=${price}&cu=INR`;
+
+        // Payment options show karo
+        let paymentDiv = card.querySelector(".paymentOptions");
+        paymentDiv.style.display = "block";
+
+        // teeno payment links set karo
+        paymentDiv.querySelector(".phonepeLink").href = upiLink;
+        paymentDiv.querySelector(".paytmLink").href = upiLink;
+        paymentDiv.querySelector(".gpayLink").href = upiLink;
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+      padding: 50px;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    .pay-btn {
+      display: block;
+      width: 200px;
+      margin: 15px auto;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      color: #fff;
+    }
+    .phonepe { background: #5f259f; }
+    .paytm { background: #00baf2; }
+    .gpay { background: #4285f4; }
+  </style>
+</head>
+<body>
+  <h2>Select Payment Method</h2>
+
+  <!-- PhonePe -->
+  <a href="upi://pay?pa=9876543210@upi@upi&pn=YourName&am=100&cu=INR">
+    <button class="pay-btn phonepe">Pay with PhonePe</button>
+  </a>
+
+  <!-- Paytm -->
+  <a href="upi://pay?9876543210@upi_ID@paytm&pn=YourName&am=100&cu=INR">
+    <button class="pay-btn paytm">Pay with Paytm</button>
+  </a>
+
+  <!-- Google Pay -->
+  <a href="upi://pay?pa=9876543210@upi@okaxis&pn=YourName&am=100&cu=INR">
+    <button class="pay-btn gpay">Pay with GPay</button>
+  </a>
+  
+  <a href="success.html">
+    <button class="pay-btn confirm" style="background-color: #00baf2;" >I Have Paid</button>
+  </a>
+</body>
+
+</html>

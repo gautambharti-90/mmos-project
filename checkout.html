@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Mobile Minds</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>💳 Checkout</h1>
+    <nav>
+      <a href="cart.html">Back to Cart</a>
+      <button onclick="logoutUser()" class="logout-btn">Logout</button>
+    </nav>
+  </header>
+
+  <section class="checkout-container">
+    <h2>Billing Details</h2>
+    <form onsubmit="return placeOrder()">
+      <input type="text" id="fullname" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="text" id="address" placeholder="Shipping Address" required>
+      <input type="text" id="phone" placeholder="Phone Number" required>
+
+      <button type="submit" ><a href="payment.html">Place Order</button></a>
+      
+    </form>
+  </section>
+
+  <script>
+     if (window.location.pathname.includes("order-summary.html")){
+        href = "order-summary.html";//redirect if vaild
+      } 
+  else {
+    alert("Please fill all details before placing order!");
+  }
+    
+  </script>
+</body>
+</html>
